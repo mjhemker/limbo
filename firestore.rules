@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+      // Anyone can read user profiles
+      allow read: if true;
+      // Users can only write their own profile
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Prompts collection
+    match /prompts/{promptId} {
+      // Anyone can read prompts
+      allow read: if true;
+      // Only authenticated users can create prompts
+      allow create: if request.auth != null;
+      // No one can update or delete prompts (only admins via Firebase Console)
+      allow update, delete: if false;
+    }
+
+    // Prompt responses collection
+    match /prompt_responses/{responseId} {
+      // Users can read public responses or their own responses
+      allow read: if resource.data.isPublic == true ||
+                     (request.auth != null && resource.data.userId == request.auth.uid);
+      // Users can create their own responses
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      // Users can update their own responses
+      allow update: if request.auth != null && resource.data.userId == request.auth.uid;
+      // Users can delete their own responses
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // Groups collection
+    match /groups/{groupId} {
+      // Anyone can read public groups, creators can read their private groups
+      allow read: if resource.data.isPrivate == false ||
+                     (request.auth != null && resource.data.createdBy == request.auth.uid);
+      // Authenticated users can create groups
+      allow create: if request.auth != null;
+      // Group creators can update their groups
+      allow update: if request.auth != null && resource.data.createdBy == request.auth.uid;
+      // Group creators can delete their groups
+      allow delete: if request.auth != null && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Group members collection
+    match /group_members/{memberId} {
+      // Group members can view other members
+      allow read: if request.auth != null;
+      // Users can join groups
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      // Users can leave groups
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+  }
+}

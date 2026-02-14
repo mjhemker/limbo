@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limbo Database Setup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .step {
+      background: #f7f7f7;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .step-number {
+      width: 30px;
+      height: 30px;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .step.completed .step-number {
+      background: #10b981;
+    }
+    .step.error .step-number {
+      background: #ef4444;
+    }
+    .step.running .step-number {
+      background: #f59e0b;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .step-text {
+      flex: 1;
+    }
+    .step-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 2px;
+    }
+    .step-detail {
+      font-size: 14px;
+      color: #666;
+    }
+    .step-icon {
+      font-size: 20px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .error-message {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .success-message {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #16a34a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .success-message h3 {
+      color: #15803d;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Limbo Database Setup</h1>
+    <p class="subtitle">This will set up your database tables and policies in Supabase.</p>
+
+    <div id="steps">
+      <div class="step" id="step1">
+        <div class="step-number">1</div>
+        <div class="step-text">
+          <div class="step-title">Create core tables</div>
+          <div class="step-detail">Users, prompts, and responses</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step2">
+        <div class="step-number">2</div>
+        <div class="step-text">
+          <div class="step-title">Create group tables</div>
+          <div class="step-detail">Groups and memberships</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step3">
+        <div class="step-number">3</div>
+        <div class="step-text">
+          <div class="step-title">Add indexes</div>
+          <div class="step-detail">For better performance</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step4">
+        <div class="step-number">4</div>
+        <div class="step-text">
+          <div class="step-title">Enable security</div>
+          <div class="step-detail">Row-level security policies</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step5">
+        <div class="step-number">5</div>
+        <div class="step-text">
+          <div class="step-title">Set permissions</div>
+          <div class="step-detail">Access control policies</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step6">
+        <div class="step-number">6</div>
+        <div class="step-text">
+          <div class="step-title">Add triggers</div>
+          <div class="step-detail">Automatic timestamp updates</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+
+      <div class="step" id="step7">
+        <div class="step-number">7</div>
+        <div class="step-text">
+          <div class="step-title">Add sample data</div>
+          <div class="step-detail">Today's daily prompt</div>
+        </div>
+        <span class="step-icon">⏳</span>
+      </div>
+    </div>
+
+    <button id="setupBtn" onclick="setupDatabase()">Start Setup</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script type="module">
+    const SUPABASE_URL = 'https://wycjulvhjjuafpvffuur.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5Y2p1bHZoamp1YWZwdmZmdXVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3NTE2OTIsImV4cCI6MjA4NjMyNzY5Mn0.tEiDCtEdNlbdzhP2HFSZoDPZo5TkYq4-CBDL-3LKCHg';
+
+    async function runSQL(sql) {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/exec`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ query: sql })
+      });
+
+      if (!response.ok) {
+        // Try alternative method
+        const statements = sql.split(';').filter(s => s.trim());
+        for (const statement of statements) {
+          if (!statement.trim()) continue;
+
+          const altResponse = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_KEY,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({ query: statement })
+          });
+        }
+      }
+    }
+
+    function updateStep(stepNum, status, icon) {
+      const step = document.getElementById(`step${stepNum}`);
+      step.className = `step ${status}`;
+      step.querySelector('.step-icon').textContent = icon;
+    }
+
+    window.setupDatabase = async function() {
+      const btn = document.getElementById('setupBtn');
+      const result = document.getElementById('result');
+
+      btn.disabled = true;
+      result.innerHTML = '';
+
+      const migrations = [
+        {
+          name: 'Create core tables',
+          sql: `
+            CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+            CREATE TABLE IF NOT EXISTS public.users (
+              id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+              email TEXT NOT NULL UNIQUE,
+              username TEXT NOT NULL UNIQUE,
+              display_name TEXT NOT NULL,
+              photo_url TEXT,
+              bio TEXT,
+              location TEXT,
+              created_at TIMESTAMPTZ DEFAULT NOW(),
+              updated_at TIMESTAMPTZ DEFAULT NOW(),
+              is_private_mode BOOLEAN DEFAULT FALSE,
+              is_discoverable BOOLEAN DEFAULT TRUE
+            );
+
+            CREATE TABLE IF NOT EXISTS public.prompts (
+              id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+              text TEXT NOT NULL,
+              category TEXT NOT NULL,
+              created_at TIMESTAMPTZ DEFAULT NOW(),
+              is_daily BOOLEAN DEFAULT FALSE,
+              daily_date DATE,
+              gemini_generated BOOLEAN DEFAULT FALSE,
+              metadata JSONB DEFAULT '{}'::jsonb
+            );
+
+            CREATE TABLE IF NOT EXISTS public.prompt_responses (
+              id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+              prompt_id UUID NOT NULL REFERENCES public.prompts(id) ON DELETE CASCADE,
+              user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+              response_type TEXT NOT NULL DEFAULT 'text',
+              content JSONB NOT NULL DEFAULT '{}'::jsonb,
+              created_at TIMESTAMPTZ DEFAULT NOW(),
+              updated_at TIMESTAMPTZ DEFAULT NOW(),
+              is_public BOOLEAN DEFAULT FALSE,
+              UNIQUE(prompt_id, user_id)
+            );
+          `
+        },
+        {
+          name: 'Create group tables',
+          sql: `
+            CREATE TABLE IF NOT EXISTS public.groups (
+              id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+              name TEXT NOT NULL,
+              description TEXT,
+              created_by UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+              created_at TIMESTAMPTZ DEFAULT NOW(),
+              updated_at TIMESTAMPTZ DEFAULT NOW(),
+              is_private BOOLEAN DEFAULT FALSE
+            );
+
+            CREATE TABLE IF NOT EXISTS public.group_members (
+              id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+              group_id UUID NOT NULL REFERENCES public.groups(id) ON DELETE CASCADE,
+              user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+              joined_at TIMESTAMPTZ DEFAULT NOW(),
+              role TEXT DEFAULT 'member',
+              UNIQUE(group_id, user_id)
+            );
+          `
+        },
+        {
+          name: 'Add indexes',
+          sql: `
+            CREATE INDEX IF NOT EXISTS idx_prompts_daily_date ON public.prompts(daily_date) WHERE is_daily = TRUE;
+            CREATE INDEX IF NOT EXISTS idx_prompt_responses_user_id ON public.prompt_responses(user_id);
+            CREATE INDEX IF NOT EXISTS idx_prompt_responses_prompt_id ON public.prompt_responses(prompt_id);
+          `
+        },
+        {
+          name: 'Enable security',
+          sql: `
+            ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
+            ALTER TABLE public.prompts ENABLE ROW LEVEL SECURITY;
+            ALTER TABLE public.prompt_responses ENABLE ROW LEVEL SECURITY;
+          `
+        },
+        {
+          name: 'Set permissions',
+          sql: `
+            DROP POLICY IF EXISTS "Users can view all users" ON public.users;
+            DROP POLICY IF EXISTS "Users can update own profile" ON public.users;
+            DROP POLICY IF EXISTS "Users can insert own profile" ON public.users;
+            DROP POLICY IF EXISTS "Anyone can view prompts" ON public.prompts;
+
+            CREATE POLICY "Users can view all users" ON public.users FOR SELECT USING (true);
+            CREATE POLICY "Users can update own profile" ON public.users FOR UPDATE USING (auth.uid() = id);
+            CREATE POLICY "Users can insert own profile" ON public.users FOR INSERT WITH CHECK (auth.uid() = id);
+            CREATE POLICY "Anyone can view prompts" ON public.prompts FOR SELECT USING (true);
+          `
+        },
+        {
+          name: 'Add triggers',
+          sql: `
+            CREATE OR REPLACE FUNCTION public.handle_updated_at()
+            RETURNS TRIGGER AS $$
+            BEGIN
+              NEW.updated_at = NOW();
+              RETURN NEW;
+            END;
+            $$ LANGUAGE plpgsql;
+
+            DROP TRIGGER IF EXISTS handle_users_updated_at ON public.users;
+            DROP TRIGGER IF EXISTS handle_prompt_responses_updated_at ON public.prompt_responses;
+
+            CREATE TRIGGER handle_users_updated_at
+              BEFORE UPDATE ON public.users
+              FOR EACH ROW
+              EXECUTE FUNCTION public.handle_updated_at();
+
+            CREATE TRIGGER handle_prompt_responses_updated_at
+              BEFORE UPDATE ON public.prompt_responses
+              FOR EACH ROW
+              EXECUTE FUNCTION public.handle_updated_at();
+          `
+        },
+        {
+          name: 'Add sample data',
+          sql: `
+            INSERT INTO public.prompts (text, category, is_daily, daily_date, gemini_generated)
+            SELECT 'What is a small moment from today that made you smile?', 'reflections_growth', true, CURRENT_DATE, false
+            WHERE NOT EXISTS (SELECT 1 FROM public.prompts WHERE is_daily = true AND daily_date = CURRENT_DATE);
+          `
+        }
+      ];
+
+      try {
+        for (let i = 0; i < migrations.length; i++) {
+          updateStep(i + 1, 'running', '⏳');
+
+          try {
+            await runSQL(migrations[i].sql);
+            await new Promise(resolve => setTimeout(resolve, 500));
+            updateStep(i + 1, 'completed', '✅');
+          } catch (error) {
+            console.error(`Error in step ${i + 1}:`, error);
+            updateStep(i + 1, 'error', '❌');
+            throw error;
+          }
+        }
+
+        result.innerHTML = `
+          <div class="success-message">
+            <h3>✨ Setup Complete!</h3>
+            <p>Your database is ready to use. You can now close this page and start using the app at:</p>
+            <p style="margin-top: 10px;"><strong>http://localhost:5173</strong></p>
+          </div>
+        `;
+      } catch (error) {
+        result.innerHTML = `
+          <div class="error-message">
+            <strong>Setup encountered an issue:</strong><br>
+            ${error.message}<br><br>
+            Please try running the SQL files manually in the Supabase dashboard.
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

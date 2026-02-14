@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Limbo",
+    "slug": "limbo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.limbo.app"
+    },
+    "android": {
+      "package": "com.limbo.app"
+    },
+    "web": {},
+    "extra": {
+      "EXPO_PUBLIC_SUPABASE_URL": "https://wycjulvhjjuafpvffuur.supabase.co",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5Y2p1bHZoamp1YWZwdmZmdXVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3NTE2OTIsImV4cCI6MjA4NjMyNzY5Mn0.tEiDCtEdNlbdzhP2HFSZoDPZo5TkYq4-CBDL-3LKCHg"
+    }
+  }
+}

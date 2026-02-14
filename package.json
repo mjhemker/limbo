@@ -1,0 +1,38 @@
+{
+  "name": "limbo",
+  "version": "1.0.0",
+  "description": "Let shared experiences spark genuine conversations",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace=mobile",
+    "backend": "npm run dev --workspace=backend",
+    "backend:prod": "npm run start --workspace=backend",
+    "shared": "npm run build --workspace=shared",
+    "install:all": "npm install",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "type-check": "npm run type-check --workspaces --if-present"
+  },
+  "keywords": [
+    "social",
+    "connection",
+    "mobile-app",
+    "react-native",
+    "nodejs"
+  ],
+  "author": "Limbo Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "firebase": "^12.9.0"
+  }
+}
